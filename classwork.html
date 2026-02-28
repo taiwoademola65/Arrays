@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regex</title>
+</head>
+
+<body>
+    <input type="text" placeholder="Enter your password" id="userInput" onkeyup="passwordCheck()">
+    <div style="display: none;" id="validation">
+        <p style="color: gray;" id="upperCase">Contains uppercase letters</p>
+        <p style="color: gray;" id="lowerCase">Contains lowercase letters</p>
+        <p style="color: gray;" id="length">At least 8 characters</p>
+        <p style="color: gray;" id="number">Contains at least one number</p>
+        <p style="color: gray;" id="character">Contains special character</p>
+    </div>
+
+
+
+
+<script>
+        const passwordCheck = () => {
+        validation.style.display = 'block'
+        const userInput = document.getElementById('userInput').value
+        const upperCase = document.getElementById('upperCase')
+        const lowerCase = document.getElementById('lowerCase')
+        const length = document.getElementById('length')
+        const number = document.getElementById('number')
+        const character = document.getElementById('character')
+
+
+
+        const upperCheck = /(?=.*[A-Z])/
+        if (upperCheck.test(userInput)) {
+            upperCase.style.color = 'green'
+        } else {
+            upperCase.style.color = 'gray'
+        }
+
+
+        const lowerCheck = /(?=.*[a-z])/
+        if (lowerCheck.test(userInput)) {
+            lowerCase.style.color = 'green'
+        } else {
+            lowerCase.style.color = 'gray'
+        }
+
+
+        // At least 8 characters
+        const lengthCheck = /.{8}/
+        if (lengthCheck.test(userInput)) {
+            length.style.color = 'green'
+        } else {
+            length.style.color = 'gray'
+        }
+
+
+        // // Contains at least one number
+        const numberCheck = /(?=.*[\d])/
+        if (numberCheck.test(userInput)) {
+            number.style.color = 'green'
+        } else {
+            number.style.color = 'gray'
+        }
+
+        // Special Character
+        const specialCharacter = /(?=.*[@=+._-])/
+        if (specialCharacter.test(userInput)) {
+            character.style.color = 'green'
+        } else {
+            character.style.color = 'gray'
+        }
+
+    }
+
+
+
+
+
+</script>
+
+</body>
+
+</html>

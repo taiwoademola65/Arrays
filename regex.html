@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Regex</title>
+</head>
+
+<body>
+<P id="time"></P>
+</body>
+<script>
+  // const word = 'Welcome to class. Today is 16th February'
+  // const reg = /17/
+  // console.log(reg.test (word));
+
+  // const phone = '9876543210'
+  // const check = /[0-9]/
+
+  // using backward slash d to check for digit(\d)
+  // const check = /[\d]/
+  // console.log(check.test(phone));
+
+  //  using backward slash w -(\w) checks for letters and numbers
+  //   const phone = '9876543210aaabbrcdhsasa'
+  // const check = /[\w]/
+  // console.log(check.test(phone));
+
+  // using backward slash s - (\s) checks for spaces
+  //   const phone = '9876543210aaabbrcdhsasa'
+  // const check = /[\s]/
+  // console.log(check.test(phone));
+
+  // using ^ which means - start with
+  // const phone = '9876543210aaabbrcdhsasa'
+  // const check = /^[\d]/
+  // console.log(check.test(phone));
+
+  // [] known as character set, while {} is used to check for the length of the numbers or letters
+  // const numbers = '0123456789'
+  // const reg =  /[\d]{8}/
+  // console.log(reg.test(numbers));
+
+
+  // To check if the number start with + and not exceed 11 digits
+// const phone = '+08100165722'
+//   const check = /^[+][\d]{11}$/
+//     if(check.test(phone)){
+//       console.log('The phone number is valid');
+      
+//     }else{
+//       console.log('Invalid Phone number');
+      
+//     }
+  
+  
+  // console.log(check.test(phone));
+
+// look ahead ?= in regex and any character .*
+const password = 'Glory213@'
+const checkPassword = /(?=.*[\w][@!_-]).{8}/
+console.log(checkPassword.test(password));
+
+// To check for uppercase in Password
+// const uppercaseCheck = /(?=.*[A-Z])/
+// console.log(uppercaseCheck.test(password));
+
+
+// To Lowercase 
+// const lowerCaseCheck = /(?=.*[a-z])/
+// console.log(lowerCaseCheck.test(password));
+
+// To check for digit/number
+// const digit = /(?=.*[\d])/
+// console.log(digit.test(password));
+
+// For special characters
+const lowerCaseCheck = /(?=.*[@!+=.,])/
+console.log(lowerCaseCheck.test(password));
+
+// For length
+const lengthCheck = /.{6}/
+console.log(lengthCheck.test(password));
+
+
+
+
+
+
+</script>
+
+<script src="async.js"></script>
+
+</html>

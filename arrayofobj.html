@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body>
+    <div class="my-5">
+        <div class="d-flex gap-1 mb-3">
+            <div class="form-group">
+                <label for="">Product name</label>
+                <input type="text" placeholder="Enter the name of the product" class="form-control" id="productName">
+            </div>
+
+            <div class="form-group">
+                <label for="">Price</label>
+                <input type="text" placeholder="Enter the price of the product" class="form-control" id="price">
+            </div>
+
+            <div class="form-group">
+                <label for="">Description</label>
+                <input type="text" placeholder="Enter the description of the product" class="form-control"
+                    id="description">
+            </div>
+        </div>
+        <button class="mx-auto btn btn-dark" onclick="addProduct()">Add Product</button>
+    </div>
+    <div>
+
+        <!-- search feature -->
+        <input type="text" class="form-control w-50" placeholder="Search for a product...."
+            onkeyup="searchProduct(event)">
+    </div>
+    <div id="showFilter"></div>
+    <div class="mx-2 my-4 row d-flex gap-2 justify-content-center" id="productsDiv"></div>
+
+</body>
+<script src="arrayofobj.js"></script>
+
+</html>

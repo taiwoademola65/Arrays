@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practice on Arrays</title>
+</head>
+
+<body>
+
+  <!-- Add student -->
+  <input type="text" placeholder="Enter your name" id="userName">
+  <input type="number" placeholder="Enter your age" id="userAge">
+  <input type="text" placeholder="Enter your course" id="userCourse">
+  <button onclick="addStudent()">Add Student</button>
+  <table id="table">
+    <tr>
+      <th>S/N</th>
+      <th>Name</th>
+      <th>Age</th>
+      <th>Course</th>
+    </tr>
+  </table>
+
+  <input type="text" placeholder="search for your name here" onkeyup="searchArray(event)">
+</body>
+<script>
+  // Array: A group of more complex value contained inside [] called angle bracket
+  letters = ['a', 'b', 'c']
+  // Object {}
+  // student = {name: 'Joshua', age: 20, Course: 'Web Dev'}
+
+  // Array of Object
+  const students = [
+    { id: 1, name: 'Josh', age: 22, course: 'Javascript' },
+    { id: 2, name: 'Joshua', age: 23, course: 'Bootstrap' },
+    { id: 3, name: 'John', age: 24, course: 'Tailwind' },
+    { id: 4, name: 'Precious', age: 25, course: 'HTML' },
+    { id: 5, name: 'Glory', age: 26, course: 'CSS' },
+
+    // to get the index of the last object- student.length -1
+  ]
+  // To get the course of the student at index 1 (which is student 2)
+  console.log(students[1].course);
+
+  // To display the array in a table 
+
+  function displayTable() {
+    const table = document.getElementById('table')
+    for (i = 0; i < students.length; i++) {
+      table.innerHTML += `<tr>
+        <td>${students[i].id}</td>
+        <td>${students[i].name}</td>
+        <td>${students[i].age}</td>
+        <td>${students[i].course}</td>
+      </tr>`
+    }
+  }
+
+  displayTable()
+
+// To add new student to the existing array
+function addStudent() {
+  // save the input from user into variables
+  const userName = document.getElementById('userName').value
+  const userAge = document.getElementById('userAge').value
+  const userCourse = document.getElementById('userCourse').value
+
+  // Updating the id automatically: first get the value of the id of the last object in the array and we saved into a variable called id
+
+  const id = students[students.length -1].id
+
+  // Creating a new object from the user'input
+  const studentsObject = {id: id +1, name :userName, age: userAge, course: userCourse}
+
+  // This below add the studentsObject (everything the user inputted) to the students array
+  // students.push(studentsObject)
+  // console.log(students);
+  // table.innerHTML = ''
+  // displayTable();
+  
+// To check if a name already exists using (some method)
+// Some array method: arrayname.some((objects) => condition you want to be carried out)
+
+const compareName = students.some((details) => userName === details.name)
+// console.log(compareName);
+if(compareName){
+  alert('Student already exist')
+}else{
+  students.push(studentsObject)
+  table.innerHTML = ''
+  displayTable();
+}
+}
+
+const searchArray = (event)=>{
+  // console.log(event.target.value);
+  const searchInput = event.target.value
+// search Array- using find
+
+  // const searchResults = students.find((details) => searchInput === details.name)
+  // console.log(searchResults);
+  
+// for filter
+  const searchResults = students.filter((details) => details.name.toLowerCase().includes(searchInput))
+  console.log(searchResults.toLowerCase());
+}
+</script>
+
+</html>
